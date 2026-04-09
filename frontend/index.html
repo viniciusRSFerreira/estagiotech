@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EstágioTech — Vagas de Estágio em Tecnologia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo"><span class="logo-dot"></span> EstágioTech</a>
+      <div class="header-search">
+        <span>🔍</span>
+        <input id="searchInput" type="text" placeholder="Buscar vagas, empresas ou tecnologias...">
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-nav="todas">Todas</button>
+        <button class="nav-btn" data-nav="salvas">Salvas</button>
+        <button class="crawler-btn" id="crawlerBtn">⚡ Buscar novas vagas</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">🇧🇷 Estágios em tecnologia no Brasil</div>
+    <h1>Seu próximo estágio em <em>tech</em> começa aqui</h1>
+    <p>Uma plataforma para reunir vagas reais, organizar filtros e evoluir para um crawler backend com API e banco de dados.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" id="totalJobs">0</span><span class="stat-label">Vagas ativas</span></div>
+      <div class="stat"><span class="stat-num" id="totalCompanies">0</span><span class="stat-label">Empresas</span></div>
+      <div class="stat"><span class="stat-num" id="newToday">0</span><span class="stat-label">Novas hoje</span></div>
+      <div class="stat"><span class="stat-num" id="avgSalary">R$0</span><span class="stat-label">Bolsa média</span></div>
+    </div>
+  </section>
+
+  <main class="main">
+    <aside class="sidebar">
+      <div class="sidebar-title">Filtros</div>
+
+      <div class="filter-group">
+        <span class="filter-label">Área</span>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="area" data-value="todas">Todas</button>
+          <button class="chip" data-filter="area" data-value="dev">Dev</button>
+          <button class="chip" data-filter="area" data-value="dados">Dados</button>
+          <button class="chip" data-filter="area" data-value="infra">Infra/Cloud</button>
+          <button class="chip" data-filter="area" data-value="ia">IA/ML</button>
+          <button class="chip" data-filter="area" data-value="produto">Produto</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Modalidade</span>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="mod" data-value="todas">Todas</button>
+          <button class="chip" data-filter="mod" data-value="remoto">Remoto</button>
+          <button class="chip" data-filter="mod" data-value="hibrido">Híbrido</button>
+          <button class="chip" data-filter="mod" data-value="presencial">Presencial</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Estado</span>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="estado" data-value="todas">Todos</button>
+          <button class="chip" data-filter="estado" data-value="SP">SP</button>
+          <button class="chip" data-filter="estado" data-value="MG">MG</button>
+          <button class="chip" data-filter="estado" data-value="RJ">RJ</button>
+          <button class="chip" data-filter="estado" data-value="SC">SC</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Ordenar por</span>
+        <select id="sortSelect" class="sort-select">
+          <option value="recent">Mais recente</option>
+          <option value="salary">Maior bolsa</option>
+          <option value="company">Empresa</option>
+        </select>
+      </div>
+    </aside>
+
+    <section class="jobs-area">
+      <div class="crawler-status" id="crawlerStatus"></div>
+
+      <div class="jobs-toolbar">
+        <div class="jobs-count"><strong id="visibleCount">0</strong> vagas encontradas</div>
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid"></div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">Nenhuma vaga encontrada</div>
+        <div class="empty-sub">Tente outro filtro ou atualize as vagas.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-job-title" id="modalTitle"></div>
+          <div class="modal-company" id="modalCompany"></div>
+        </div>
+        <button class="modal-close" id="closeModalBtn">✕</button>
+      </div>
+
+      <div class="modal-meta-grid" id="modalMeta"></div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Descrição</div>
+        <p id="modalDesc"></p>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Stack</div>
+        <div id="modalStack" class="tag-row"></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Requisitos</div>
+        <ul id="modalReqs"></ul>
+      </div>
+
+      <button class="modal-apply" id="modalApply">Ver vaga completa</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
